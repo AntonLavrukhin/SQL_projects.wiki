@@ -79,4 +79,32 @@ ORDER BY birth_year DESC, courier_id ASC
 
 ![Без имени5](https://github.com/AntonLavrukhin/SQL_projects/assets/143402791/ab58500b-2895-470c-bd0c-1fca3af366b3)
 
+### _-- Task 7. USING COALESCE() function to populate empty rows._
 
+```SQL
+SELECT courier_id, COALESCE(DATE_PART('year', birth_date)::VARCHAR, 'unknown') AS birth_year
+FROM couriers
+ORDER BY birth_year DESC, courier_id ASC
+```
+
+**Output:**
+
+![Без имени6](https://github.com/AntonLavrukhin/SQL_projects/assets/143402791/b36981dd-f20d-4406-8ce1-29f1dbac54a3)
+
+### _-- Task 8. Trying logical_expressions._
+
+```SQL
+SELECT product_id, name, price AS old_price, 
+
+COALESCE((CASE 
+WHEN price > 100 AND name != 'икра' THEN price * 1.05 
+END), price)  AS  new_price
+
+FROM products
+
+ORDER BY new_price DESC, product_id
+```
+
+**Output:**
+
+![Без имени7](https://github.com/AntonLavrukhin/SQL_projects/assets/143402791/439c8d11-0442-4387-9f41-a345b7bd2879)
