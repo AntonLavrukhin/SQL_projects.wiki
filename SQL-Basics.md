@@ -108,3 +108,16 @@ ORDER BY new_price DESC, product_id
 **Output:**
 
 ![Без имени7](https://github.com/AntonLavrukhin/SQL_projects/assets/143402791/439c8d11-0442-4387-9f41-a345b7bd2879)
+
+### _-- Task 9. Making some TAX calculation with in our data._
+
+```SQL
+SELECT product_id, name, price, ROUND((price / 1.2) * 0.2, 2) AS tax, ROUND(price - ((price / 1.2) * 0.2), 2) AS price_before_tax
+FROM products
+ORDER BY price_before_tax DESC, product_id
+```
+
+**Output:**
+
+![Без имени8](https://github.com/AntonLavrukhin/SQL_projects/assets/143402791/78d2e286-ad8b-4051-a350-71da964717da)
+
